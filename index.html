@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Espacial: IA y el Arte</title>
+    <!-- Tailwind CSS para diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes divertidas y legibles (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconografía visual -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fun-bg': '#1e1b4b',
+                        'fun-primary': '#f43f5e', /* Rosa brillante */
+                        'fun-secondary': '#0ea5e9', /* Azul cielo */
+                        'fun-accent': '#facc15', /* Amarillo sol */
+                        'fun-card': '#312e81' /* Azul oscuro para tarjetas */
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #1e1b4b; color: #f8fafc; overflow-x: hidden; }
+        h1, h2, h3, h4, .font-display { font-family: 'Fredoka', sans-serif; }
+        
+        .bubbly-card { 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 4px solid transparent;
+        }
+        .bubbly-card:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4);
+            border-color: #0ea5e9;
+        }
+        
+        /* Animación para el botón flotante */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        
+        /* Ondas de audio animadas */
+        .audio-wave {
+            display: inline-block; width: 4px; height: 18px; background-color: #facc15; margin: 0 3px; border-radius: 4px;
+            animation: wave 1.2s infinite ease-in-out;
+        }
+        .audio-wave:nth-child(2) { animation-delay: 0.2s; }
+        .audio-wave:nth-child(3) { animation-delay: 0.4s; }
+        .audio-wave:nth-child(4) { animation-delay: 0.6s; }
+        .audio-wave:nth-child(5) { animation-delay: 0.8s; }
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1.2); }
+        }
+
+        /* Estrellas de fondo */
+        .stars {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-lg leading-relaxed">
+
+    <!-- PORTADA ESPACIAL -->
+    <header class="relative overflow-hidden bg-fun-bg pt-20 pb-16 px-6 sm:px-12 lg:px-24 stars border-b-8 border-fun-secondary">
+        <!-- Decoraciones espaciales -->
+        <i class="fa-solid fa-rocket absolute top-10 right-10 md:right-32 text-4xl text-fun-primary animate-float opacity-80" style="transform: rotate(45deg);"></i>
+        <i class="fa-solid fa-star absolute bottom-10 left-10 md:left-20 text-3xl text-fun-accent animate-pulse"></i>
+        <i class="fa-solid fa-planet-ringed absolute top-20 left-1/4 text-5xl text-purple-400 opacity-50"></i>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <div class="inline-block bg-fun-secondary text-white font-bold tracking-wider text-sm mb-6 uppercase py-2 px-6 rounded-full shadow-lg border-2 border-white">
+                <i class="fa-solid fa-gamepad mr-2"></i> Misión de Aprendizaje
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-md">
+                ¡Misión: Salvar el Arte! <br> 
+                <span class="text-3xl md:text-4xl text-fun-accent font-display mt-4 block">¿Qué pasa cuando las máquinas aprenden a pintar?</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-10 bg-fun-card/80 p-6 rounded-3xl border-2 border-fun-secondary backdrop-blur-sm">
+                Acompáñanos en este viaje espacial para descubrir cómo la Inteligencia Artificial (IA) está cambiando la música, los cuentos y los dibujos. ¡Basado en las ideas del famoso escritor Isaac Asimov! 🚀
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mt-8">
+                <a href="#capitulo-1" class="bg-fun-primary hover:bg-rose-500 text-white font-bold text-xl py-4 px-8 rounded-full transition shadow-[0_8px_0_#be123c] active:shadow-[0_0px_0_#be123c] active:translate-y-2 flex items-center">
+                    <i class="fa-solid fa-play-circle mr-3 text-2xl"></i> ¡Comenzar Aventura!
+                </a>
+                <a href="https://share.gemini.google/ay8aBhBTyQ83" target="_blank" class="bg-fun-accent hover:bg-yellow-400 text-yellow-900 font-bold text-xl py-4 px-8 rounded-full transition shadow-[0_8px_0_#ca8a04] active:shadow-[0_0px_0_#ca8a04] active:translate-y-2 flex items-center">
+                    <i class="fa-solid fa-map mr-3 text-2xl"></i> Ver Mapa (Infografía)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-fun-card sticky top-0 z-50 shadow-xl border-b-4 border-fun-secondary">
+        <div class="max-w-7xl mx-auto px-4 overflow-x-auto">
+            <ul class="flex space-x-6 py-3 whitespace-nowrap text-base font-bold text-blue-200">
+                <li><a href="#capitulo-1" class="hover:text-white hover:bg-fun-secondary px-4 py-2 rounded-full transition"><i class="fa-solid fa-robot mr-1"></i> 1. La Gran Pregunta</a></li>
+                <li><a href="#capitulo-2" class="hover:text-white hover:bg-fun-primary px-4 py-2 rounded-full transition"><i class="fa-solid fa-piggy-bank mr-1"></i> 2. El Tesoro Perdido</a></li>
+                <li><a href="#capitulo-3" class="hover:text-white hover:bg-green-400 px-4 py-2 rounded-full transition"><i class="fa-solid fa-brain mr-1"></i> 3. El Cerebro Perezoso</a></li>
+                <li><a href="#capitulo-4" class="hover:text-white hover:bg-purple-400 px-4 py-2 rounded-full transition"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> 4. El Toque Mágico</a></li>
+                <li><a href="#capitulo-5" class="hover:text-white hover:bg-fun-accent px-4 py-2 rounded-full transition text-yellow-900"><i class="fa-solid fa-book-journal-whills mr-1"></i> 5. Cuento Espacial</a></li>
+                <li><a href="#capitulo-6" class="hover:text-white hover:bg-orange-400 px-4 py-2 rounded-full transition"><i class="fa-solid fa-mask mr-1"></i> 6. Súper Poderes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+
+        <!-- CAPÍTULO 1 -->
+        <section id="capitulo-1" class="scroll-mt-32">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-fun-secondary text-white rounded-2xl w-16 h-16 flex items-center justify-center font-display font-bold text-3xl shadow-[0_5px_0_#0284c7]">1</div>
+                <h2 class="text-4xl font-display font-bold text-white">¡Conoce a la IA Artista! 🎨</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 bg-fun-card p-8 rounded-3xl border-2 border-blue-900 shadow-xl flex flex-col sm:flex-row items-center gap-6">
+                    <!-- NUEVO DIBUJO: Robot Pintor -->
+                    <div class="w-48 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-auto drop-shadow-2xl animate-float">
+                            <!-- Body -->
+                            <rect x="60" y="80" width="80" height="90" rx="15" fill="#0ea5e9"/>
+                            <!-- Head -->
+                            <rect x="50" y="20" width="100" height="70" rx="20" fill="#f43f5e"/>
+                            <!-- Eyes -->
+                            <circle cx="80" cy="50" r="10" fill="white"/>
+                            <circle cx="120" cy="50" r="10" fill="white"/>
+                            <circle cx="80" cy="50" r="4" fill="#1e1b4b" class="animate-pulse"/>
+                            <circle cx="120" cy="50" r="4" fill="#1e1b4b" class="animate-pulse"/>
+                            <!-- Antenna -->
+                            <line x1="100" y1="20" x2="100" y2="5" stroke="#facc15" stroke-width="4"/>
+                            <circle cx="100" cy="5" r="5" fill="#facc15"/>
+                            <!-- Palette in hand -->
+                            <ellipse cx="160" cy="120" rx="30" ry="20" fill="#facc15"/>
+                            <circle cx="145" cy="120" r="5" fill="#f43f5e"/>
+                            <circle cx="160" cy="115" r="5" fill="#0ea5e9"/>
+                            <circle cx="175" cy="120" r="5" fill="#22c55e"/>
+                            <!-- Brush in other hand -->
+                            <line x1="40" y1="120" x2="10" y2="90" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M10,90 Q5,85 15,80 Q20,85 10,90" fill="#f43f5e"/>
+                        </svg>
+                    </div>
+                    <div class="text-blue-100 space-y-6 text-xl">
+                        <p>Imagina un robot súper veloz que puede leer todos los libros del mundo y ver todas las pinturas en un segundo. Eso es la <strong>Inteligencia Artificial (IA) Generativa</strong>.</p>
+                        <p>Antes, las máquinas nos ayudaban a hacer cosas pesadas, como levantar autos o sumar números gigantes. ¡Pero ahora las máquinas están aprendiendo a hacer cosas creativas, como pensar en ideas, hacer dibujos y componer canciones!</p>
+                        <p class="text-fun-accent font-bold">La pregunta secreta de nuestra misión es: <em>Si el robot hace todo el trabajo divertido... ¿Se olvidarán los humanos de cómo crear cosas increíbles?</em></p>
+                    </div>
+                </div>
+                
+                <!-- Recurso Sonoro Didáctico -->
+                <div class="bg-gradient-to-br from-fun-primary to-rose-700 rounded-3xl p-6 shadow-xl bubbly-card text-center flex flex-col justify-center">
+                    <h3 class="text-white font-bold mb-3 text-lg font-display"><i class="fa-solid fa-headphones mr-2 text-2xl animate-bounce"></i> ¡Cápsula de Audio!</h3>
+                    <p class="text-sm text-pink-100 mb-6">Escucha a nuestra IA explicar cómo aprendió a pintar las estrellas.</p>
+                    <div class="bg-white rounded-full p-4 flex items-center justify-between cursor-pointer hover:bg-gray-100 transition shadow-inner">
+                        <i class="fa-solid fa-play text-fun-primary text-2xl"></i>
+                        <div class="flex">
+                            <span class="audio-wave bg-fun-primary"></span>
+                            <span class="audio-wave bg-fun-primary"></span>
+                            <span class="audio-wave bg-fun-primary"></span>
+                            <span class="audio-wave bg-fun-primary"></span>
+                            <span class="audio-wave bg-fun-primary"></span>
+                        </div>
+                        <span class="text-sm font-bold text-gray-500">01:45</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 2 -->
+        <section id="capitulo-2" class="scroll-mt-32">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-fun-primary text-white rounded-2xl w-16 h-16 flex items-center justify-center font-display font-bold text-3xl shadow-[0_5px_0_#be123c]">2</div>
+                <h2 class="text-4xl font-display font-bold text-white">El Misterio del Tesoro Perdido 💰</h2>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-6 mb-8 bg-fun-card p-6 rounded-2xl">
+                <!-- NUEVO DIBUJO: Cofre y Robot Ladrón -->
+                <div class="w-48 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+                        <!-- Chest -->
+                        <path d="M30,100 L170,100 L170,170 L30,170 Z" fill="#b45309"/>
+                        <path d="M30,100 Q100,50 170,100 Z" fill="#d97706"/>
+                        <!-- Gold coins pouring out -->
+                        <circle cx="100" cy="110" r="15" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <circle cx="80" cy="130" r="15" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <circle cx="120" cy="125" r="15" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <circle cx="100" cy="145" r="15" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <!-- Robot claw stealing a coin -->
+                        <path d="M150,20 L150,70" stroke="#94a3b8" stroke-width="8"/>
+                        <path d="M140,70 L150,90 L160,70" stroke="#94a3b8" stroke-width="6" fill="none"/>
+                        <circle cx="150" cy="95" r="12" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                    </svg>
+                </div>
+                <p class="text-blue-100 text-xl">A los músicos, dibujantes y escritores de verdad se les paga por su maravilloso trabajo. Pero como la IA es tan rápida, muchas empresas prefieren usar robots para ahorrar dinero. ¡Esto es un gran problema para los artistas!</p>
+            </div>
+
+            <!-- Tabla de Datos Divertida -->
+            <div class="bg-white rounded-3xl p-2 mb-8 shadow-2xl border-4 border-fun-secondary overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-fun-secondary text-white font-display text-lg">
+                            <th class="p-4 rounded-tl-2xl">¿Qué está pasando?</th>
+                            <th class="p-4">Lo que dicen los números</th>
+                            <th class="p-4 rounded-tr-2xl">¿Por qué importa?</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-800 text-base font-bold">
+                        <tr class="border-b-2 border-gray-100 hover:bg-blue-50 transition">
+                            <td class="p-5"><i class="fa-solid fa-sack-dollar text-green-500 text-2xl mr-2"></i> El Mercado de la IA</td>
+                            <td class="p-5 text-green-600">Crece gigante: $14.030 Millones</td>
+                            <td class="p-5">¡Las máquinas están ganando mucho terreno!</td>
+                        </tr>
+                        <tr class="border-b-2 border-gray-100 hover:bg-pink-50 transition">
+                            <td class="p-5"><i class="fa-solid fa-guitar text-fun-primary text-2xl mr-2"></i> El Equipo de Música</td>
+                            <td class="p-5 text-red-500">Pérdida de millones de euros</td>
+                            <td class="p-5">Los humanos hacen menos canciones de fondo.</td>
+                        </tr>
+                        <tr class="border-b-2 border-gray-100 hover:bg-purple-50 transition">
+                            <td class="p-5"><i class="fa-solid fa-clapperboard text-purple-500 text-2xl mr-2"></i> Cine y Voces</td>
+                            <td class="p-5 text-red-500">Muchos pierden su trabajo</td>
+                            <td class="p-5">Los robots ahora pueden imitar voces y traducir.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Caja Didáctica (Reto) -->
+            <div class="bg-gradient-to-r from-fun-accent to-yellow-400 p-8 rounded-3xl text-yellow-900 shadow-lg transform rotate-1 hover:rotate-0 transition">
+                <h4 class="font-display font-bold text-2xl mb-2"><i class="fa-solid fa-comments mr-2"></i> 🗣️ Hablemos en Clase</h4>
+                <p class="text-lg font-bold">Si los artistas dejan de crear porque ya no pueden ganar dinero, ¿Crees que terminaremos escuchando canciones que suenan todas igual hechas por máquinas? ¿Qué pasaría con el arte nuevo?</p>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 3 -->
+        <section id="capitulo-3" class="scroll-mt-32">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-green-400 text-green-900 rounded-2xl w-16 h-16 flex items-center justify-center font-display font-bold text-3xl shadow-[0_5px_0_#16a34a]">3</div>
+                <h2 class="text-4xl font-display font-bold text-white">¡El Síndrome del Cerebro Perezoso! 🧠💤</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                <div class="bg-fun-card p-8 rounded-3xl border-2 border-green-400 text-blue-100 flex flex-col relative mt-10 md:mt-0">
+                    <!-- NUEVO DIBUJO: Cerebro Durmiendo -->
+                    <div class="absolute -top-16 -right-6 w-32 md:w-40 transform rotate-12 drop-shadow-2xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-auto">
+                            <!-- Pillow -->
+                            <rect x="20" y="120" width="160" height="60" rx="20" fill="#bae6fd"/>
+                            <!-- Brain -->
+                            <path d="M60,130 C40,130 40,90 60,80 C60,50 100,40 120,60 C140,40 170,60 160,90 C180,100 170,130 150,130 Z" fill="#f472b6"/>
+                            <path d="M60,80 Q100,60 120,60" stroke="#be185d" stroke-width="4" fill="none"/>
+                            <path d="M70,100 Q100,80 140,100" stroke="#be185d" stroke-width="4" fill="none"/>
+                            <!-- Zzz -->
+                            <text x="140" y="50" font-family="Fredoka, sans-serif" font-size="28" font-weight="bold" fill="#0284c7" class="animate-bounce">Z</text>
+                            <text x="165" y="30" font-family="Fredoka, sans-serif" font-size="20" font-weight="bold" fill="#0284c7" class="animate-bounce" style="animation-delay: 0.2s">z</text>
+                            <text x="185" y="15" font-family="Fredoka, sans-serif" font-size="14" font-weight="bold" fill="#0284c7" class="animate-bounce" style="animation-delay: 0.4s">z</text>
+                        </svg>
+                    </div>
+                    <div class="space-y-6 z-10 pt-4">
+                        <p class="text-xl">¿Has notado que si usas una calculadora todo el tiempo, a veces se te olvida cómo sumar mentalmente? ¡A eso se le llama "descarga de tareas"!</p>
+                        <p class="text-xl">Los científicos descubrieron que si usamos el GPS (el mapa del celular) para ir a todos lados, una parte de nuestro cerebro que guarda mapas ¡se hace más pequeña!</p>
+                        <p class="text-xl">Lo mismo pasa con el arte. Si siempre le pedimos a la IA que nos dé la primera idea para un dibujo o un cuento, nuestro "músculo creativo" deja de hacer ejercicio y nos volvemos curadores (solo elegimos lo que hizo el robot) en lugar de creadores.</p>
+                    </div>
+                </div>
+
+                <div class="bg-green-500 rounded-3xl p-8 border-4 border-green-300 text-center shadow-xl flex flex-col justify-center bubbly-card">
+                    <i class="fa-solid fa-recycle text-6xl text-white mb-6 animate-spin" style="animation-duration: 4s;"></i>
+                    <h3 class="text-2xl font-display font-bold text-white mb-4">El Bucle del Aburrimiento</h3>
+                    <p class="text-green-900 font-bold text-lg bg-green-400 p-4 rounded-xl">Si las nuevas IAs aprenden mirando el arte de las IAs viejas... ¡Todo se vuelve repetitivo y aburrido! Es como sacar una copia de una copia de una copia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 4 -->
+        <section id="capitulo-4" class="scroll-mt-32 relative">
+            <div class="absolute inset-0 bg-purple-900/40 rounded-[3rem] -z-10 blur-xl"></div>
+            
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-purple-500 text-white rounded-2xl w-16 h-16 flex items-center justify-center font-display font-bold text-3xl shadow-[0_5px_0_#7e22ce]">4</div>
+                <h2 class="text-4xl font-display font-bold text-white">El Toque Mágico Humano ✨</h2>
+            </div>
+
+            <div class="bg-fun-card p-8 md:p-12 rounded-[3rem] border-4 border-purple-500 shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                    <p class="text-xl text-blue-100 flex-1">
+                        ¿Sabes por qué una pintura real nos hace sentir cosas increíbles? Porque el artista humano pone sus sentimientos ahí. El dolor, la alegría, los rasguños y las risas.
+                    </p>
+                    <!-- NUEVO DIBUJO: Mano Mágica y Corazón -->
+                    <div class="w-48 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-auto drop-shadow-2xl animate-float">
+                            <!-- Heart -->
+                            <path d="M100,160 Q50,120 30,80 A30,30 0 0,1 100,50 A30,30 0 0,1 170,80 Q150,120 100,160 Z" fill="#f43f5e" class="animate-pulse"/>
+                            <!-- Sparkles -->
+                            <path d="M30,40 L35,30 L40,40 L50,45 L40,50 L35,60 L30,50 L20,45 Z" fill="#facc15"/>
+                            <path d="M170,30 L173,23 L180,20 L173,17 L170,10 L167,17 L160,20 L167,23 Z" fill="#facc15"/>
+                            <circle cx="150" cy="170" r="4" fill="#facc15"/>
+                            <circle cx="40" cy="140" r="6" fill="#38bdf8"/>
+                            <circle cx="160" cy="100" r="5" fill="#38bdf8"/>
+                            <!-- Human Hand Silhouette -->
+                            <path d="M80,200 L80,140 Q80,120 100,120 Q120,120 120,140 L120,200" fill="#fcd34d"/>
+                            <path d="M100,120 L95,90 Q95,80 105,80 Q115,80 115,90 L110,120" fill="#fcd34d"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center bg-purple-800/50 p-6 rounded-3xl border-2 border-purple-400">
+                    <div class="md:w-1/3 text-center">
+                        <i class="fa-solid fa-heart-pulse text-7xl text-fun-primary animate-pulse"></i>
+                    </div>
+                    <div class="md:w-2/3 space-y-4">
+                        <h4 class="text-2xl font-display font-bold text-fun-accent">Los Robots no tienen sentimientos</h4>
+                        <p class="text-blue-100 text-lg">Una máquina puede escribir palabras bonitas, pero nunca ha llorado por perder un juguete, ni se ha reído hasta que le duela la panza. El arte humano es especial porque tiene "Aura" (magia única).</p>
+                        <p class="text-blue-100 text-lg font-bold">Por eso, ver a un humano equivocarse un poquito al tocar la guitarra en vivo, ¡es mucho más genial que una pista de robot perfecta!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 5 -->
+        <section id="capitulo-5" class="scroll-mt-32">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-fun-accent text-yellow-900 rounded-2xl w-16 h-16 flex items-center justify-center font-display font-bold text-3xl shadow-[0_5px_0_#a16207]">5</div>
+                <h2 class="text-4xl font-display font-bold text-fun-accent">Hora del Cuento Espacial 📖🚀</h2>
+            </div>
+
+            <div class="bg-blue-900 rounded-[3rem] overflow-hidden border-4 border-blue-400 p-8 md:p-12 stars shadow-2xl relative">
+                
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <h3 class="text-3xl font-display font-bold text-white mb-4">"La Última Pregunta" (1956)</h3>
+                        <!-- NUEVO DIBUJO: Súper Computadora Multivac (Móvil) -->
+                        <div class="w-full max-w-[200px] mx-auto mb-6 block md:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-auto drop-shadow-2xl">
+                                <rect x="30" y="40" width="140" height="150" rx="10" fill="#1e40af" stroke="#60a5fa" stroke-width="4"/>
+                                <rect x="45" y="55" width="110" height="65" rx="5" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                                <line x1="55" y1="70" x2="135" y2="70" stroke="#10b981" stroke-width="2" stroke-dasharray="10 5" class="animate-pulse"/>
+                                <line x1="55" y1="90" x2="110" y2="90" stroke="#10b981" stroke-width="2" stroke-dasharray="8 4" class="animate-pulse" style="animation-delay: 0.2s"/>
+                                <circle cx="100" cy="85" r="15" fill="#38bdf8" class="animate-ping" style="animation-duration: 3s;"/>
+                                <circle cx="100" cy="85" r="8" fill="#e0f2fe"/>
+                                <circle cx="65" cy="145" r="8" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                                <circle cx="100" cy="145" r="8" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+                                <circle cx="135" cy="145" r="8" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+                                <rect x="70" y="170" width="60" height="6" rx="3" fill="#0f172a"/>
+                                <line x1="60" y1="40" x2="40" y2="10" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="40" cy="10" r="5" fill="#ef4444" class="animate-pulse"/>
+                                <line x1="140" y1="40" x2="160" y2="10" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="160" cy="10" r="5" fill="#facc15" class="animate-pulse" style="animation-delay: 0.5s"/>
+                            </svg>
+                        </div>
+                        <p class="text-blue-100 text-lg mb-4">El famoso escritor Isaac Asimov escribió una historia sobre <em>Multivac</em>, una súper-computadora. Con los años, los humanos dejaron de pensar porque Multivac les resolvía todos los problemas, ¡incluso el fin del universo!</p>
+                        <p class="text-blue-100 text-lg">Los humanos no fueron obligados; dejaron de hacer cosas por pura <strong>pereza y comodidad</strong>.</p>
+                        <div class="bg-fun-secondary/80 p-4 rounded-xl mt-4 border-l-4 border-white inline-block">
+                            <p class="text-white font-bold">Moraleja: ¡El arte solo terminará si los humanos decidimos dejar de hacerlo por flojera!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-6">
+                        <!-- NUEVO DIBUJO: Súper Computadora (Desktop) -->
+                        <div class="w-full max-w-[250px] mx-auto hidden md:block">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-full h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+                                <rect x="30" y="40" width="140" height="150" rx="10" fill="#1e40af" stroke="#60a5fa" stroke-width="4"/>
+                                <rect x="45" y="55" width="110" height="65" rx="5" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                                <line x1="55" y1="70" x2="135" y2="70" stroke="#10b981" stroke-width="2" stroke-dasharray="10 5" class="animate-pulse"/>
+                                <line x1="55" y1="90" x2="110" y2="90" stroke="#10b981" stroke-width="2" stroke-dasharray="8 4" class="animate-pulse" style="animation-delay: 0.2s"/>
+                                <circle cx="100" cy="85" r="15" fill="#38bdf8" class="animate-ping" style="animation-duration: 3s;"/>
+                                <circle cx="100" cy="85" r="8" fill="#e0f2fe"/>
+                                <circle cx="65" cy="145" r="8" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                                <circle cx="100" cy="145" r="8" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+                                <circle cx="135" cy="145" r="8" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+                                <rect x="70" y="170" width="60" height="6" rx="3" fill="#0f172a"/>
+                                <line x1="60" y1="40" x2="40" y2="10" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="40" cy="10" r="5" fill="#ef4444" class="animate-pulse"/>
+                                <line x1="140" y1="40" x2="160" y2="10" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="160" cy="10" r="5" fill="#facc15" class="animate-pulse" style="animation-delay: 0.5s"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-3xl border-4 border-fun-accent text-center transform hover:scale-105 transition duration-300">
+                            <h4 class="text-fun-primary font-display font-bold text-2xl mb-4"><i class="fa-solid fa-pencil mr-2"></i> ¡Taller de Letras!</h4>
+                <div class="bg-fun-card p-8 rounded-3xl border-t-8 border-green-400 bubbly-card">
+                    <div class="bg-green-400 w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl mb-4 shadow-lg"><i class="fa-solid fa-palette"></i></div>
+                    <h3 class="text-2xl font-display font-bold text-white mb-2">Dibujo y Pintura</h3>
+                    <p class="text-blue-200 mb-2"><strong>Poder del Robot:</strong> Hacer ilustraciones perfectas en la computadora.</p>
+                    <p class="text-white font-bold bg-green-900/50 p-3 rounded-lg border border-green-400"><strong>Tu Súper Poder:</strong> Mancharte las manos con pintura, hacer esculturas que se pueden tocar y obras originales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSIÓN (TROFEO) -->
+        <section class="bg-gradient-to-br from-fun-primary to-fun-secondary border-4 border-white p-8 md:p-12 rounded-[3rem] text-center shadow-[0_0_40px_rgba(244,63,94,0.4)] relative">
+            <i class="fa-solid fa-trophy text-6xl text-fun-accent absolute -top-8 left-1/2 transform -translate-x-1/2 drop-shadow-xl animate-bounce"></i>
+            
+            <h2 class="text-4xl font-display font-bold text-white mt-8 mb-6">¡Misión Cumplida!</h2>
+            <p class="text-white text-xl max-w-3xl mx-auto mb-8 font-bold bg-black/20 p-6 rounded-2xl">
+                Los robots no son malos, ¡son herramientas increíbles! Pero no debes dejar que hagan TODO el trabajo por ti. 
+                Mientras los seres humanos sintamos curiosidad, miedo, alegría y ganas de jugar, el arte VERDADERO nunca desaparecerá.
+            </p>
+            <div class="inline-block bg-white text-fun-primary px-8 py-4 rounded-full border-4 border-fun-accent shadow-xl transform rotate-2">
+                <p class="font-display text-2xl font-bold">¡Nunca dejes de usar tu imaginación! 🚀🎨</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-fun-card border-t-8 border-fun-secondary py-10 text-center text-blue-200 text-sm mt-12">
+        <p class="text-lg font-bold font-display mb-2"><i class="fa-solid fa-meteor mr-2 text-fun-accent"></i> Laboratorio de Arte Espacial</p>
+        <p>Material de Apoyo Didáctico - Versión para Jóvenes Exploradores</p>
+        <p class="mt-2 text-xs">Basado en: <em>"El Ocaso de la Creación o la Redefinición de la Praxis Estética"</em></p>
+    </footer>
+
+</body>
+</html>
